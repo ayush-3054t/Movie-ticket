@@ -9,10 +9,23 @@ dotenv.config();
 
 const app = express();
 
+const allowedOrigins = new Set(
+  ["http://localhost:5173", ...(process.env.FRONTEND_URL ?? "").split(",")]
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+);
+
 app.use(
   cors({
     credentials: true,
-    origin: ["http://localhost:5173"],
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.has(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error("Origin is not allowed by CORS"));
+    },
   })
 );
 app.use(cookieParser());
