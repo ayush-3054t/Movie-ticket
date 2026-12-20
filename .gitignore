@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+
+# Environment & secret files
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+
+# Tests (hidden from repo per request)
+tests/
+*.test.js
+*.test.ts
+*.spec.js
+*.spec.ts
+
+# Logs & OS files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local Windows tooling cache
+Microsoft/
